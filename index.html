@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hand Gesture Controlled Car - Project Overview</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #2e8b57;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .highlight {
+      background-color: #eafbea;
+      padding: 10px 15px;
+      border-left: 4px solid #2e8b57;
+      margin-top: 10px;
+    }
+
+    .app-link {
+      display: inline-block;
+      margin: 15px 0;
+      padding: 10px 20px;
+      background-color: #2e8b57;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .app-link:hover {
+      background-color: #246b45;
+    }
+
+    /* Header */
+    header {
+      background-color: #2e8b57;
+      color: white;
+      text-align: center;
+      padding: 40px 20px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #444;
+      text-align: center;
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 5px 15px;
+      font-weight: bold;
+    }
+
+    /* Main content */
+    main {
+      max-width: 1000px;
+      width: 90%;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-sizing: border-box;
+    }
+
+    h2 {
+      color: #2e8b57;
+      margin-top: 30px;
+      font-size: 1.5em;
+    }
+
+    ul, ol {
+      line-height: 1.7;
+      padding-left: 20px;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 10px;
+      border-radius: 6px;
+      background-color: #2b2b2b;
+      color: #f0f0f0;
+      font-size: 0.9em;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2e8b57;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Responsive Video */
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Media Queries for smaller screens */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5em;
+      }
+
+      nav a {
+        margin: 5px 10px;
+        font-size: 0.9em;
+      }
+
+      h2 {
+        font-size: 1.3em;
+      }
+
+      .app-link {
+        padding: 8px 16px;
+        font-size: 0.9em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 15px;
+      }
+
+      nav {
+        flex-direction: column;
+        padding: 5px 0;
+      }
+
+      nav a {
+        margin: 5px 0;
+      }
+
+      header {
+        padding: 30px 10px 15px;
+      }
+
+      h2 {
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hand Gesture Controlled Car</h1>
+    <p><strong>Arduino-Based RF Gesture-Controlled Vehicle Prototype</strong></p>
+  </header>
+
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#features">Features</a>
+    <a href="#components">Components</a>
+    <a href="#code">Code</a>
+    <a href="#setup">Setup Guide</a>
+    <a href="#support">Support</a>
+  </nav>
+
+  <main>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>
+        This Hand Gesture Controlled Car is a prototype that demonstrates motion control using hand gestures. 
+        Movements are captured using an <strong>ADXL335 accelerometer</strong> on a glove or hand-mounted transmitter, 
+        processed by an <strong>Arduino Nano</strong>, and sent via <strong>RF transmitter</strong> to the car.
+      </p>
+      <p>
+        The car uses an <strong>Arduino Uno</strong> as the receiver, which decodes the RF signals and drives motors
+        accordingly to move forward, backward, left, or right.
+      </p>
+    </section>
+
+    <section id="demo-video">
+      <h2>Project Demonstration Video</h2>
+      <div class="video-container">
+        <iframe src="https://drive.google.com/file/d/your_demo_video_id/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Hand gesture-based directional control (Forward, Backward, Left, Right).</li>
+        <li>Wireless RF communication using 433 MHz transmitter and receiver modules.</li>
+        <li>Real-time accelerometer input with ADXL335 on the hand transmitter.</li>
+        <li>Compact design suitable for DIY robotics projects.</li>
+        <li>Powered by standard Arduino 5V sources (via USB or battery pack).</li>
+      </ul>
+    </section>
+
+    <section id="components">
+      <h2>Hardware Components</h2>
+      <ul>
+        <li>Arduino Uno (Receiver)</li>
+        <li>Arduino Nano (Transmitter)</li>
+        <li>ADXL335 3-axis accelerometer</li>
+        <li>RF 433 MHz Transmitter and Receiver modules</li>
+        <li>Motor Driver Module (L298N or similar)</li>
+        <li>DC Motors with Wheels</li>
+        <li>Chassis for Car</li>
+        <li>Battery Pack (suitable for Arduino and Motors)</li>
+      </ul>
+    </section>
+
+    <section id="code">
+      <h2>Arduino Code</h2>
+      <p>
+        The project requires uploading two separate Arduino sketches: one for the <strong>Transmitter</strong> (hand gesture)
+        and one for the <strong>Receiver</strong> (car movement). Make sure the RF pins are correctly configured in the code.
+      </p>
+      <a class="app-link" href="./transmitter_code.ino">📥 Download Transmitter Code</a>
+      <a class="app-link" href="./receiver_code.ino">📥 Download Receiver Code</a>
+
+    </section>
+
+    <section id="setup">
+      <h2>Setup Instructions</h2>
+      <ol>
+        <li>Assemble the car chassis and mount the DC motors and motor driver.</li>
+        <li>Connect the Arduino Uno (Receiver) to the motor driver and RF receiver module.</li>
+        <li>Connect the Arduino Nano (Transmitter) to the ADXL335 accelerometer and RF transmitter module.</li>
+        <li>Upload the respective Arduino sketches to the Transmitter and Receiver boards.</li>
+        <li>Power both Arduino boards using appropriate battery packs or USB power.</li>
+        <li>Wear or hold the hand-mounted transmitter and move your hand to control the car.</li>
+        <li>Test each gesture direction (forward, backward, left, right) to ensure correct response.</li>
+      </ol>
+      <div class="highlight">
+        Note: Ensure the RF modules are within the operating range (usually 50–100 meters for 433 MHz modules).
+      </div>
+    </section>
+
+    <section id="support">
+      <h2>Support & Contact</h2>
+      <p>If you need help with setup or have questions, feel free to contact us:</p>
+      <ul>
+        <li>Email: <a href="mailto:your_email@example.com">your_email@example.com</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Hand Gesture Controlled Car Project. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
